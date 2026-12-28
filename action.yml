@@ -1,0 +1,56 @@
+name: secret-check
+description: Scan the files a pull request changes for leaked secrets, comment masked findings on the pull request, and fail the check on real ones.
+author: 0xfirewalldev
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  paths:
+    description: Files or folders to scan. Space separated. Leave empty to scan only the files a pull request changes.
+    required: false
+    default: ""
+  fail-on:
+    description: "Lowest severity that fails the check: critical, high, medium, low, or none."
+    required: false
+    default: "high"
+  comment:
+    description: Set to false to skip the pull request comment.
+    required: false
+    default: "true"
+  max-size:
+    description: Skip files larger than this, in kilobytes.
+    required: false
+    default: "1024"
+  exclude:
+    description: File patterns to skip, such as "*.lock docs/**". Space separated.
+    required: false
+    default: ""
+
+outputs:
+  findings:
+    description: Number of findings at or above fail-on.
+    value: ${{ steps.scan.outputs.findings }}
+  report:
+    description: Path to the JSON report file.
+    value: ${{ steps.scan.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Scan for secrets
+      id: scan
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        LEAKLENS_CLI: ${{ github.action_path }}/engine/leaklens.js
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_MAX_SIZE: ${{ inputs.max-size }}
+        INPUT_EXCLUDE: ${{ inputs.exclude }}
+      run: node "$GITHUB_ACTION_PATH/src/index.mjs"
