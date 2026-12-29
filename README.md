@@ -4,6 +4,8 @@ A GitHub Action that catches secret leaks in pull requests.
 
 It scans the files a pull request changes, comments the findings on the pull request, and fails the check when a key looks real. Your code never leaves your runner.
 
+![secret-check comment on a pull request](assets/comment-demo.png)
+
 [![CI](https://github.com/0xfirewalldev/secret-check/actions/workflows/ci.yml/badge.svg)](https://github.com/0xfirewalldev/secret-check/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c9f75a.svg)](LICENSE)
 [![No telemetry](https://img.shields.io/badge/telemetry-none-000000.svg)](#privacy-and-permissions)
@@ -173,7 +175,7 @@ Rotate the key first. Then remove it from the branch history. A new commit that 
 Yes. Set `paths` to the files or folders you want:
 
 ```yaml
-      - uses: 0xfirewalldev/secret-check@v1
+      - uses: 0xfirewalldev/secret-check@main
         with:
           paths: src config .env.example
           fail-on: critical
