@@ -671,7 +671,8 @@ function de(t) {
   try {
     e = ce(t);
   } catch (s) {
-    return process.stderr.write(`${s.message}\n`), 2;
+    return process.stderr.write(`${s.message}
+`), 2;
   }
   if (e.help)
     return process.stdout.write(pe()), 0;
@@ -768,7 +769,8 @@ function de(t) {
     );
   }
   return process.stdout.write(`${n.join(`
-`)}\n`), _ ? 1 : 0;
+`)}
+`), _ ? 1 : 0;
 }
 function pe() {
   return `leaklens v${$} — zero-upload secret scanner
