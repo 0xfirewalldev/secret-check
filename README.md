@@ -175,7 +175,7 @@ Rotate the key first. Then remove it from the branch history. A new commit that 
 Yes. Set `paths` to the files or folders you want:
 
 ```yaml
-      - uses: 0xfirewalldev/secret-check@main
+      - uses: 0xfirewalldev/secret-check@v1
         with:
           paths: src config .env.example
           fail-on: critical
