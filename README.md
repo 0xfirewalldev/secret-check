@@ -54,12 +54,13 @@ That is all you need.
 
 When the action finds a leak, it posts this comment:
 
-> ### secret-check found 2 leaks in this pull request
+> ### secret-check found 3 leaks in this pull request
 >
 > | Severity | File | Line | Detector | Value |
 > | --- | --- | --- | --- | --- |
-> | Critical | `api/.env.staging` | 4 | Database URL with password | `postgres://app_us…9dK@…` |
-> | High | `docs/setup.md` | 51 | Stripe restricted key | `rk_live_…8cV` |
+> | Critical | `demo/leak.env` | 3 | Database URL with password | `Zq7•••••••9wK` |
+> | High | `demo/leak.env` | 4 | High-entropy secret assignment | `b7f3••••••••••••••••1b3c` |
+> | Medium | `demo/leak.env` | 5 | High-entropy password assignment | `Qw8r••••••••••••••••X0cV` |
 >
 > Rotate each key, then remove it from the branch. A key in a pull request is public as soon as the branch is pushed.
 >
